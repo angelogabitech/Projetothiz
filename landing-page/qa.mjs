@@ -34,7 +34,27 @@ try{
   const order=await evaluate(`({price:document.getElementById('dialog-price').textContent,href:document.getElementById('dialog-order').href})`);
   assert.match(order.price,/120/);assert.match(decodeURIComponent(order.href),/Notebook/);assert.match(decodeURIComponent(order.href),/vinho & cru/);assert.match(order.href,/wa\.me\/5581989292772/);
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});assert.equal(await evaluate(`document.querySelector('dialog').open`),false);
-  results.push({name,layout,order:'variante Notebook e cor codificadas corretamente',escape:true});
+  const categoryCounts={};
+  for(const [category,count] of Object.entries({bolsas:7,acessorios:7,charms:5,work:7})){
+   const current=await evaluate(`document.querySelector('[data-filter="${category}"]').click();document.querySelectorAll('#products .product').length`);
+   assert.equal(current,count,category);categoryCounts[category]=current;
+   const entries=await evaluate(`(async()=>{document.querySelectorAll('#products img').forEach(i=>i.loading='eager');await Promise.all([...document.querySelectorAll('#products img')].map(i=>i.decode()));return [...document.querySelectorAll('#products .product')].map(p=>({name:p.querySelector('h3').textContent,image:p.querySelector('img').naturalWidth}));})()`);
+   assert.equal(new Set(entries.map(e=>e.name)).size,count);assert(entries.every(e=>e.image>0));
+   assert(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),category+' overflow');
+   const labels=await evaluate(`[...document.querySelectorAll('#products .product-image')].map(b=>b.getAttribute('aria-label'))`);
+   for(const label of labels){
+    const current=await evaluate(`document.querySelectorAll('#products .product-image')[[...document.querySelectorAll('#products .product-image')].findIndex(b=>b.getAttribute('aria-label')===${JSON.stringify(label)})].click();({title:document.getElementById('dialog-title').textContent,href:document.getElementById('dialog-order').href})`);
+    assert(decodeURIComponent(current.href).includes(current.title));await evaluate(`document.querySelector('dialog').close()`);
+   }
+  }
+  await evaluate(`document.querySelector('[data-filter="acessorios"]').click();[...document.querySelectorAll('.product-image')].find(b=>b.getAttribute('aria-label').includes('Colar Gravatinha')).click()`);
+  assert.equal(await evaluate(`document.querySelector('label[for="variant"]').textContent`),'Material');
+  for(const [index,material] of ['Corino','Miçanga','Crochê'].entries()){
+   const order=await evaluate(`document.getElementById('variant').selectedIndex=${index};document.getElementById('variant').dispatchEvent(new Event('change'));({price:document.getElementById('dialog-price').textContent,href:document.getElementById('dialog-order').href})`);
+   assert.match(order.price,/25/);assert(decodeURIComponent(order.href).includes('material '+material));assert(!decodeURIComponent(order.href).includes('tamanho '+material));
+  }
+  await evaluate(`document.querySelector('dialog').close()`);
+  results.push({name,layout,categoryCounts,checkedProductLinks:26,necklaceMaterials:3,order:'Notebook e materiais codificados corretamente',escape:true});
  }
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(1200);
  const reduced=await evaluate(`({reduce:matchMedia('(prefers-reduced-motion:reduce)').matches,visible:[...document.querySelectorAll('.hero-line')].every(e=>getComputedStyle(e).opacity==='1')})`);assert(reduced.reduce&&reduced.visible);results.push({reduced});assert.equal(errors.length,0,errors.join('\n'));

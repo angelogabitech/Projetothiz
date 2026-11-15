@@ -8,7 +8,7 @@ Execute `npm start` nesta pasta e abra `http://127.0.0.1:4189`. Não há instala
 
 ## Experiência
 
-Página única com abertura editorial, quatro coleções, personalização, seleção de dez modelos, destaque Work, instruções de pedido, dúvidas e contato. Filtros exibem subconjuntos da seleção. O diálogo nativo permite escolher tamanho e informar uma cor preferida; o link de WhatsApp inclui a escolha, mas só envia mensagem após ação no próprio WhatsApp. Não há checkout ou confirmação fictícia de pedido.
+Página única com abertura editorial, quatro coleções, personalização, catálogo de 26 modelos/grupos, destaque Work, instruções de pedido, dúvidas e contato. Filtros exibem subconjuntos da seleção. O diálogo nativo permite escolher tamanho e informar uma cor preferida; o link de WhatsApp inclui a escolha, mas só envia mensagem após ação no próprio WhatsApp. Não há checkout ou confirmação fictícia de pedido.
 
 GSAP: timeline da abertura, revelações pontuais de seções, rotação curta da estrela ligada ao scroll e hover de imagens. Sem travar a rolagem. `prefers-reduced-motion` desativa movimento não essencial; o conteúdo continua visível se GSAP não carregar. Fonte Arsenica regular/itálico, marca Mistrully e texto de apoio Arimo, todas presentes na referência.
 
