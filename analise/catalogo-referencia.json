@@ -1,0 +1,495 @@
+{
+  "inspected_at": "2026-11-15",
+  "products": [
+    {
+      "category": "bolsas",
+      "name": "Bolsa Carteira",
+      "original_name": "Bolsa Carteira",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 9000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "bolsas",
+      "name": "Bolsa Necess?ria",
+      "original_name": "Bolsa Necess?ria",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 8000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "bolsas",
+      "name": "Bolsa Gota do mar",
+      "original_name": "Bolsa Gota do mar",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 10000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "bolsas",
+      "name": "Bolsa Love",
+      "original_name": "Bolsa Love",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 10000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "bolsas",
+      "name": "Bolsa Sunset",
+      "original_name": "Bolsa Sunset",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 9000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "bolsas",
+      "name": "Bolsa Coqueiral",
+      "original_name": "Bolsa Coqueiral",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 11000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "bolsas",
+      "name": "Bolsa Basic",
+      "original_name": "Bolsa Basic",
+      "variants": [
+        {
+          "size": "P",
+          "price_cents": 7000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        },
+        {
+          "size": "M",
+          "price_cents": 8000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        },
+        {
+          "size": "G",
+          "price_cents": 9000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "acessorios",
+      "name": "Bucket Hat",
+      "original_name": "Bucket Hat",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 7000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "acessorios",
+      "name": "Len?o sem franja",
+      "original_name": "Len?o sem franja",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 6000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "acessorios",
+      "name": "Len?o com franja",
+      "original_name": "Len?o com franja",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 7000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "acessorios",
+      "name": "Porta-?culos",
+      "original_name": "Porta-?culos",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 4500,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "acessorios",
+      "name": "Colar Gravatinha",
+      "original_name": "Colar Gravatinha",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 2500,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "acessorios",
+      "name": "Porta-ta?a",
+      "original_name": "Porta-ta?a",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 2500,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "acessorios",
+      "name": "Porta-garrafa",
+      "original_name": "Porta-garrafa",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 5500,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "charms",
+      "name": "La?o",
+      "original_name": "La?o",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 1600,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "charms",
+      "name": "N? chin?s",
+      "original_name": "N? chin?s",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 1200,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "charms",
+      "name": "Franja",
+      "original_name": "Franja",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 1000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "charms",
+      "name": "N? celta",
+      "original_name": "N? celta",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 1200,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "charms",
+      "name": "Chaveiros fofos",
+      "original_name": "Chaveiros fofos",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 1000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "work",
+      "name": "Bolsa Office",
+      "original_name": "Bolsa Office",
+      "variants": [
+        {
+          "size": "Kindle",
+          "price_cents": 8000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        },
+        {
+          "size": "Tablet",
+          "price_cents": 10000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        },
+        {
+          "size": "Notebook",
+          "price_cents": 12000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "work",
+      "name": "Case",
+      "original_name": "Case",
+      "variants": [
+        {
+          "size": "Kindle",
+          "price_cents": 6000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        },
+        {
+          "size": "Tablet",
+          "price_cents": 7000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        },
+        {
+          "size": "Notebook",
+          "price_cents": 8000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "work",
+      "name": "Bagzinha",
+      "original_name": "Bagzinha",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 8000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "work",
+      "name": "Tri?ngulo bag",
+      "original_name": "Tri?ngulo bag",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 10000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "work",
+      "name": "Fone case",
+      "original_name": "Fone case",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 2500,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "work",
+      "name": "Mini carteira",
+      "original_name": "Mini carteira",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 3000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    },
+    {
+      "category": "work",
+      "name": "Porta-copo",
+      "original_name": "Porta-copo",
+      "variants": [
+        {
+          "size": null,
+          "price_cents": 1000,
+          "currency": "BRL",
+          "availability": null,
+          "colors": null,
+          "dimensions": null
+        }
+      ],
+      "source": "Canva DAHF0NuKh7s / public website state, 2026-11-15",
+      "commercial_confirmation_required": true
+    }
+  ]
+}

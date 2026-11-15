@@ -1,0 +1,4 @@
+.qa-profile/
+qa/
+*.tar.gz
+node_modules/

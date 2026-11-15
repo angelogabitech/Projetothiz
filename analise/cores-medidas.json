@@ -1,0 +1,248 @@
+{
+  "canva-pagina-1.png": {
+    "dimensions": [
+      421,
+      474
+    ],
+    "method": "exact RGB pixel frequencies; includes product photographs",
+    "colors": [
+      {
+        "hex": "#7b0202",
+        "coverage": 0.894024
+      },
+      {
+        "hex": "#dfdac3",
+        "coverage": 0.012974
+      },
+      {
+        "hex": "#f2ebe2",
+        "coverage": 0.006154
+      },
+      {
+        "hex": "#a34f4f",
+        "coverage": 0.004229
+      },
+      {
+        "hex": "#7c0303",
+        "coverage": 0.001994
+      },
+      {
+        "hex": "#7c0404",
+        "coverage": 0.001579
+      },
+      {
+        "hex": "#7d0707",
+        "coverage": 0.001438
+      },
+      {
+        "hex": "#7f0a09",
+        "coverage": 0.001268
+      }
+    ]
+  },
+  "canva-pagina-2.png": {
+    "dimensions": [
+      298,
+      672
+    ],
+    "method": "exact RGB pixel frequencies; includes product photographs",
+    "colors": [
+      {
+        "hex": "#f1e4e7",
+        "coverage": 0.384198
+      },
+      {
+        "hex": "#7b0202",
+        "coverage": 0.237022
+      },
+      {
+        "hex": "#010202",
+        "coverage": 0.008185
+      },
+      {
+        "hex": "#2e060b",
+        "coverage": 0.004819
+      },
+      {
+        "hex": "#0a0605",
+        "coverage": 0.004379
+      },
+      {
+        "hex": "#f7f0f1",
+        "coverage": 0.00422
+      },
+      {
+        "hex": "#e0ddd8",
+        "coverage": 0.00419
+      },
+      {
+        "hex": "#3e080f",
+        "coverage": 0.004095
+      }
+    ]
+  },
+  "canva-pagina-3.png": {
+    "dimensions": [
+      298,
+      672
+    ],
+    "method": "exact RGB pixel frequencies; includes product photographs",
+    "colors": [
+      {
+        "hex": "#f1e4e7",
+        "coverage": 0.393771
+      },
+      {
+        "hex": "#7b0202",
+        "coverage": 0.234774
+      },
+      {
+        "hex": "#e6d9c6",
+        "coverage": 0.005363
+      },
+      {
+        "hex": "#f7f0f1",
+        "coverage": 0.004664
+      },
+      {
+        "hex": "#f5dadf",
+        "coverage": 0.004399
+      },
+      {
+        "hex": "#040203",
+        "coverage": 0.00397
+      },
+      {
+        "hex": "#47311a",
+        "coverage": 0.00367
+      },
+      {
+        "hex": "#efe3e5",
+        "coverage": 0.0036
+      }
+    ]
+  },
+  "canva-pagina-4.png": {
+    "dimensions": [
+      298,
+      672
+    ],
+    "method": "exact RGB pixel frequencies; includes product photographs",
+    "colors": [
+      {
+        "hex": "#f1e4e7",
+        "coverage": 0.456965
+      },
+      {
+        "hex": "#7b0202",
+        "coverage": 0.236612
+      },
+      {
+        "hex": "#f7f0f1",
+        "coverage": 0.004494
+      },
+      {
+        "hex": "#f5dadf",
+        "coverage": 0.003905
+      },
+      {
+        "hex": "#d3b8a0",
+        "coverage": 0.002672
+      },
+      {
+        "hex": "#c6a68c",
+        "coverage": 0.002592
+      },
+      {
+        "hex": "#cbab91",
+        "coverage": 0.002562
+      },
+      {
+        "hex": "#ccb29b",
+        "coverage": 0.002507
+      }
+    ]
+  },
+  "canva-pagina-5.png": {
+    "dimensions": [
+      243,
+      822
+    ],
+    "method": "exact RGB pixel frequencies; includes product photographs",
+    "colors": [
+      {
+        "hex": "#ddc5ae",
+        "coverage": 0.37037
+      },
+      {
+        "hex": "#674b38",
+        "coverage": 0.156624
+      },
+      {
+        "hex": "#0e0c0d",
+        "coverage": 0.006028
+      },
+      {
+        "hex": "#040404",
+        "coverage": 0.005948
+      },
+      {
+        "hex": "#080808",
+        "coverage": 0.005277
+      },
+      {
+        "hex": "#11100e",
+        "coverage": 0.005217
+      },
+      {
+        "hex": "#535048",
+        "coverage": 0.005167
+      },
+      {
+        "hex": "#eadbcd",
+        "coverage": 0.005081
+      }
+    ]
+  },
+  "canva-pagina-6.png": {
+    "dimensions": [
+      596,
+      335
+    ],
+    "method": "exact RGB pixel frequencies; includes product photographs",
+    "colors": [
+      {
+        "hex": "#7b0202",
+        "coverage": 0.548302
+      },
+      {
+        "hex": "#f5dadf",
+        "coverage": 0.010107
+      },
+      {
+        "hex": "#270205",
+        "coverage": 0.005524
+      },
+      {
+        "hex": "#200204",
+        "coverage": 0.004983
+      },
+      {
+        "hex": "#1a0204",
+        "coverage": 0.004928
+      },
+      {
+        "hex": "#1d0303",
+        "coverage": 0.004738
+      },
+      {
+        "hex": "#230303",
+        "coverage": 0.004703
+      },
+      {
+        "hex": "#2b0207",
+        "coverage": 0.004583
+      }
+    ]
+  }
+}

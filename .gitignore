@@ -1,0 +1,4 @@
+analise/perfil-*/
+analise/*.stdout.log
+analise/*.stderr.log
+referencias-canva.json

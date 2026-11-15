@@ -1,0 +1,37 @@
+# Thiz — landing page
+
+Landing page estática em português, com fotos e fontes da referência Thiz, GSAP 3.13.0 e ScrollTrigger locais. Fonte de conteúdo: Canva/site da marca, analisados em 15/11/2026. Preços são os da referência e estão sujeitos a confirmação comercial.
+
+## Abrir localmente
+
+Execute `npm start` nesta pasta e abra `http://127.0.0.1:4189`. Não há instalação ou build. Os arquivos distribuídos ficam em `dist/`. A seleção de produtos e mensagens de WhatsApp estão em `dist/app.js`; cores e layout em `dist/style.css`.
+
+## Experiência
+
+Página única com abertura editorial, quatro coleções, personalização, seleção de dez modelos, destaque Work, instruções de pedido, dúvidas e contato. Filtros exibem subconjuntos da seleção. O diálogo nativo permite escolher tamanho e informar uma cor preferida; o link de WhatsApp inclui a escolha, mas só envia mensagem após ação no próprio WhatsApp. Não há checkout ou confirmação fictícia de pedido.
+
+GSAP: timeline da abertura, revelações pontuais de seções, rotação curta da estrela ligada ao scroll e hover de imagens. Sem travar a rolagem. `prefers-reduced-motion` desativa movimento não essencial; o conteúdo continua visível se GSAP não carregar. Fonte Arsenica regular/itálico, marca Mistrully e texto de apoio Arimo, todas presentes na referência.
+
+## Skills examinadas e aplicação
+
+Todas as nove novas skills em `Design/ui-skills-main/skills` foram lidas. Elas têm propósitos diferentes; não se deve afirmar que todas foram executadas como fluxos completos.
+
+| Skill | Aplicação nesta entrega |
+|---|---|
+| baseline-ui | Hierarquia, espaçamento, foco, elementos nativos, estados e movimento restrito a transform/opacity. GSAP e os tokens da Thiz prevalecem sobre sugestões de stack/tema por pedido explícito do usuário. |
+| fixing-accessibility | Dialog nativo, foco inicial e restauração, Escape, labels, alt, menu e FAQ nativos, filtros com estado e movimento reduzido. Não é certificação WCAG. |
+| fixing-motion-performance | GSAP com transform/opacity, animações finitas, sem loops permanentes, sem layout/blur contínuos, limpeza por matchMedia. Sem benchmark de FPS em hardware fraco. |
+| fixing-metadata | Título, descrição, canonical, OG/Twitter, favicon e idioma; noindex enquanto a publicação é privada. Preview social externo não validado. |
+| ui-skills-root | Catálogo local consultado para seleção. Nenhuma instalação da CLI necessária. |
+| improve-ui | Princípio de preservar identidade considerado; auditoria read-only não acionada porque esta tarefa autoriza implementação. |
+| create-design-md | Lida; fluxo de extração/lint/export de DESIGN.md não acionado. Os registros de identidade já estão na análise e o usuário pediu a página. |
+| create-canvas | Lida; canvas de exploração não necessário para o fluxo da landing page. |
+| component-canvas | Lida; comparador de componentes não incluído na experiência dos visitantes. |
+
+Também foram aplicados os princípios de Apple Design, Motion Design/Design DNA já consultados e as skills GSAP core, timeline, ScrollTrigger e performance. Skills de produção de vídeo não foram acionadas: o resultado solicitado é uma landing page.
+
+## Verificação
+
+`npm run check` confere sintaxe. `npm run qa` usa o Edge local em segundo plano via CDP, servidor temporário e perfil isolado, sem dependências adicionais. Confere larguras 320/390/768/1440, ausência de overflow lateral, imagens, GSAP, fontes, filtro Work, tamanho Notebook, codificação da cor na mensagem, diálogo/Escape e reduced motion. Capturas e resultados ficam em `qa/`, ignorados pelo Git. Não dispara WhatsApp nem realiza pedidos.
+
+Domínio definitivo, valores atuais, direitos/licenças dos assets/fontes para lançamento comercial e regras de atendimento devem ser confirmados pela marca. Esta prévia preserva o acesso privado do Sites; nenhum conteúdo do site Canva foi alterado.

@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "name": "Thiz Creative Studio",
+    "description": "Identidade do cat?logo atual; null indica n?o aferido ou n?o aplic?vel, e n?o aus?ncia comprovada.",
+    "source_references": [
+      "https://www.canva.com/design/DAHF0NuKh7s/VXu7ucnJusSFwyPLg0AlSg/edit",
+      "https://thizcreativestudio.my.canva.site/"
+    ],
+    "created_at": "2026-11-15",
+    "measurement_reference": "cores-medidas.json"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "Vinho/ros?/creme com varia??o terrosa para Work",
+      "primary": {
+        "hex": "#7B0202",
+        "role": "Fundo da marca e t?tulos do cat?logo"
+      },
+      "secondary": {
+        "hex": "#F1E4E7",
+        "role": "Superf?cie de cat?logo"
+      },
+      "accent": {
+        "hex": "#DFDAC3",
+        "role": "Preenchimento claro do logotipo na abertura"
+      },
+      "neutral": {
+        "scale": [
+          "#FFFFFF",
+          "#F2EBE2",
+          "#F1E4E7",
+          "#DDC5AE",
+          "#674B38",
+          "#43231F",
+          "#000000"
+        ],
+        "usage": "Escala de claros/terrosos para superf?cies e texto; cores originais, n?o todas neutras acrom?ticas."
+      },
+      "semantic": {
+        "success": null,
+        "warning": null,
+        "error": null,
+        "info": null
+      },
+      "surface": {
+        "background": "#F1E4E7",
+        "card": "Sem card uniforme; imagens em composi??o editorial",
+        "elevated": null
+      },
+      "contrast_strategy": "Texto claro em vinho e vinho sobre ros?; contraste de todos os pares ainda n?o auditado."
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": null,
+          "weight": null,
+          "line_height": null,
+          "tracking": null
+        },
+        "heading_1": {
+          "size": null,
+          "weight": null,
+          "line_height": null,
+          "tracking": null
+        },
+        "heading_2": {
+          "size": null,
+          "weight": null,
+          "line_height": null,
+          "tracking": null
+        },
+        "heading_3": {
+          "size": null,
+          "weight": null,
+          "line_height": null,
+          "tracking": null
+        },
+        "body": {
+          "size": null,
+          "weight": null,
+          "line_height": null,
+          "tracking": null
+        },
+        "body_small": {
+          "size": null,
+          "weight": null,
+          "line_height": null,
+          "tracking": null
+        },
+        "caption": {
+          "size": null,
+          "weight": null,
+          "line_height": null,
+          "tracking": null
+        },
+        "overline": {
+          "size": null,
+          "weight": null,
+          "line_height": null,
+          "tracking": null
+        }
+      },
+      "font_families": {
+        "heading": [
+          "Arsenica"
+        ],
+        "body": [
+          "Arsenica",
+          "Moonshine"
+        ],
+        "mono": null
+      },
+      "font_style_notes": "Mistrully na marca, Arsenica nos t?tulos e cat?logo, Moonshine no menu; Arimo tamb?m declarada no pacote. Licenciamento externo pendente."
+    },
+    "spacing": {
+      "base_unit": null,
+      "scale": null,
+      "content_density": "Varia entre abertura espa?osa e cat?logo denso",
+      "section_rhythm": "Cabe?alho alto seguido por grupos de produtos em colagens e divis?rias finas."
+    },
+    "layout": {
+      "grid_system": "Posicionamento editorial por coordenadas no Canva, sem grid web uniforme comprovado.",
+      "max_content_width": null,
+      "columns": "Altern?ncia visual de duas colunas nas categorias; varia??es por se??o.",
+      "gutter": null,
+      "breakpoints": null,
+      "alignment_tendency": "Assim?trica nas categorias e centralizada nos t?tulos."
+    },
+    "shape": {
+      "border_radius": {
+        "small": "Retos nas fotos observadas",
+        "medium": null,
+        "large": null,
+        "pill": null
+      },
+      "border_usage": "Linhas finas em legendas e sublinhados de links",
+      "divider_style": "Linhas horizontais claras entre agrupamentos"
+    },
+    "elevation": {
+      "shadow_style": "Sem sombra estrutural evidente nas pr?vias",
+      "levels": {
+        "low": null,
+        "medium": null,
+        "high": null
+      },
+      "depth_cues": "Fotografia, textura de fios e sobreposi??o de imagens"
+    },
+    "iconography": {
+      "style": "S?mbolos reconhec?veis de WhatsApp/Instagram e estrelas decorativas",
+      "stroke_weight": null,
+      "size_scale": null,
+      "preferred_set": null
+    },
+    "motion": {
+      "easing": null,
+      "duration_scale": {
+        "micro": null,
+        "normal": null,
+        "macro": null
+      },
+      "entrance_pattern": null,
+      "exit_pattern": null,
+      "philosophy": "N?o aferido por reprodu??o temporal; n?o acrescentar anima??es ? descri??o do original."
+    },
+    "components": {
+      "button_style": "Links textuais sublinhados; sem bot?o individual de pedido por produto no conte?do inspecionado.",
+      "input_style": null,
+      "card_style": "Foto, legenda e pre?o em colagem, sem card uniforme",
+      "navigation_pattern": "Menu superior do site publicado e menu desenhado na abertura; links de retorno nas categorias.",
+      "modal_style": null,
+      "list_style": "Agrupamentos por categoria com nomes e pre?os.",
+      "component_notes": "No viewport 390x844, capturas mostram cortes laterais no in?cio e contato. N?o ? teste de dispositivo f?sico."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": [
+        "artesanal",
+        "acolhedor",
+        "autoral",
+        "expressivo"
+      ],
+      "visual_metaphor": "Cat?logo editorial de moda e trabalhos em fios",
+      "era_influence": "N?o estabelecida; evitar atribuir ?poca como fato.",
+      "genre": "Marca artesanal / cat?logo editorial",
+      "personality_traits": [
+        "criativa",
+        "pr?xima",
+        "personaliz?vel"
+      ],
+      "adjectives": [
+        "texturizado",
+        "serifado",
+        "org?nico",
+        "quente"
+      ]
+    },
+    "visual_language": {
+      "complexity": "Moderada, com colagens e ornamentos",
+      "ornamentation": "Estrelas, marca manuscrita e linhas finas",
+      "whitespace_usage": "Abertura generosa; cat?logo com espa?amento vari?vel",
+      "visual_weight_distribution": "Logo e t?tulos dominantes; fotos distribu?das nas categorias",
+      "focal_strategy": "Marca na abertura, produto nas categorias",
+      "contrast_level": "Vinho forte sobre superf?cies claras e vice-versa",
+      "texture_usage": "Croch?, fios, tecido e estrelas decorativas"
+    },
+    "composition": {
+      "hierarchy_method": "Escala tipogr?fica, cor e agrupamento por fotografia",
+      "balance_type": "Assim?trico editorial",
+      "flow_direction": "Vertical, com altern?ncia lateral de fotos/legendas",
+      "grouping_strategy": "Categorias e pares de produtos",
+      "negative_space_role": "Separar blocos e dar presen?a ? marca"
+    },
+    "imagery": {
+      "photo_treatment": "Fotografias reais com luz, recorte e propor??o vari?veis",
+      "illustration_style": "Estrelas e marca caligr?fica",
+      "graphic_elements": [
+        "estrelas",
+        "sublinhados",
+        "linhas de legenda"
+      ],
+      "pattern_usage": "Textura fotogr?fica, especialmente fios no contato",
+      "image_shape": "Ret?ngulos e colagens"
+    },
+    "interaction_feel": {
+      "feedback_style": "N?o testado por intera??o direta",
+      "hover_behavior": null,
+      "transition_personality": null,
+      "loading_style": null,
+      "microinteraction_density": null
+    },
+    "brand_voice_in_ui": {
+      "tone": "Convite direto, pr?ximo e personaliz?vel",
+      "formality": "Informal",
+      "cta_style": "Fa?a seu pedido, seguido de WhatsApp/Instagram",
+      "empty_state_approach": null,
+      "error_tone": null
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "Predomin?ncia de imagens e tipografia; efeitos temporais n?o aferidos.",
+      "performance_tier": "N?o medido",
+      "fallback_strategy": null,
+      "primary_technology": "Runtime de site exportado pelo Canva"
+    },
+    "background_effects": {
+      "type": "Fundos s?lidos e imagens",
+      "description": "Vinho, ros? e tons terrosos; textura fotogr?fica no contato.",
+      "technology": "Superf?cies e m?dia do Canva",
+      "params": {
+        "color_palette": [
+          "#7B0202",
+          "#F1E4E7",
+          "#674B38",
+          "#DDC5AE"
+        ],
+        "speed": null,
+        "density": null,
+        "opacity": null,
+        "blend_mode": null
+      }
+    },
+    "particle_systems": {
+      "enabled": null,
+      "type": null,
+      "description": null,
+      "technology": null,
+      "params": {
+        "count": null,
+        "shape": null,
+        "size_range": null,
+        "movement_pattern": null,
+        "color_behavior": null,
+        "interaction": null,
+        "spawn_area": null
+      }
+    },
+    "3d_elements": {
+      "enabled": null,
+      "type": null,
+      "description": null,
+      "technology": null,
+      "params": {
+        "renderer": null,
+        "lighting": null,
+        "camera": null,
+        "materials": null,
+        "geometry": null,
+        "post_processing": null,
+        "interaction_model": null
+      }
+    },
+    "shader_effects": {
+      "enabled": null,
+      "type": null,
+      "description": null,
+      "technology": null,
+      "params": {
+        "uniforms": null,
+        "vertex_manipulation": null,
+        "fragment_output": null,
+        "noise_type": null,
+        "distortion": null
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": null,
+        "layers": null,
+        "depth_range": null,
+        "speed_curve": null
+      },
+      "scroll_triggered_animations": {
+        "enabled": null,
+        "trigger_points": null,
+        "animation_type": null,
+        "scrub_behavior": null
+      },
+      "scroll_morphing": {
+        "enabled": null,
+        "description": null
+      }
+    },
+    "text_effects": {
+      "type": null,
+      "description": null,
+      "technology": null,
+      "params": {
+        "split_strategy": null,
+        "animation_per_unit": null,
+        "stagger": null,
+        "effect_style": null
+      }
+    },
+    "cursor_effects": {
+      "enabled": null,
+      "type": null,
+      "description": null,
+      "params": {
+        "shape": null,
+        "size": null,
+        "blend_mode": null,
+        "trail": null,
+        "interaction_zone": null
+      }
+    },
+    "image_effects": {
+      "type": null,
+      "description": null,
+      "technology": null,
+      "params": {
+        "filter_pipeline": null,
+        "hover_transform": null,
+        "reveal_animation": null,
+        "distortion_type": null
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": null,
+      "style": null,
+      "params": {
+        "blur_radius": null,
+        "transparency": null,
+        "border_treatment": null,
+        "shadow_type": null,
+        "light_source_angle": null
+      }
+    },
+    "canvas_drawings": {
+      "enabled": null,
+      "type": null,
+      "description": null,
+      "technology": null,
+      "params": {
+        "draw_method": null,
+        "animation_loop": null,
+        "color_scheme": null,
+        "responsiveness": null,
+        "interaction": null
+      }
+    },
+    "svg_animations": {
+      "enabled": null,
+      "type": null,
+      "description": null,
+      "params": {
+        "animation_method": null,
+        "path_morphing": null,
+        "stroke_animation": null,
+        "filter_effects": null
+      }
+    },
+    "composite_notes": "N?o houve teste temporal de efeitos. Canvas/WebGL/part?culas/3D n?o foram confirmados; enabled=null significa n?o aferido. O pacote p?blico inclui metadados de um v?deo de 1,16 s sem ?udio, cuja presen?a n?o confirma uso vis?vel. Paleta medida por frequ?ncias RGB exatas, n?o pelo clustering da skill. Valores de implementa??o responsiva ainda precisam ser definidos."
+  }
+}
