@@ -19,11 +19,25 @@ try{
  await send('Page.enable');await send('Runtime.enable');
  for(const [name,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true],['small',320,800,true],['tablet',768,1024,false]]){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await send('Page.navigate',{url:'http://127.0.0.1:4189/'});
-  await delay(400);await evaluate(`(async()=>{for(let i=0;i<100;i++){if(document.readyState==='complete'&&document.getElementById('products')?.children.length&&window.ScrollTrigger){await document.fonts.ready;return true;}await new Promise(r=>setTimeout(r,100));}throw Error('Carregamento incompleto')})()`);await delay(1300);
+  await delay(400);await evaluate(`(async()=>{for(let i=0;i<100;i++){if(document.readyState==='complete'&&document.getElementById('products')?.children.length&&window.ScrollTrigger){await document.fonts.ready;return true;}await new Promise(r=>setTimeout(r,100));}throw Error('Carregamento incompleto')})()`);
+  if(name==='desktop'){
+   const opening=await send('Page.captureScreenshot',{format:'png'});await writeFile(path.join(out,'abertura.png'),Buffer.from(opening.data,'base64'));
+   await delay(1300);
+   const lettering=await send('Page.captureScreenshot',{format:'png'});await writeFile(path.join(out,'abertura-marca.png'),Buffer.from(lettering.data,'base64'));
+  }
+  await evaluate(`(async()=>{for(let i=0;i<85;i++){if(!window.thizIntro.active)return;await new Promise(r=>setTimeout(r,100));}throw Error('A abertura bloqueou a página')})()`);await delay(1400);
+  assert.equal(await evaluate(`document.documentElement.classList.contains('is-loading')||document.querySelector('main').inert`),false);
+  assert.equal(await evaluate(`document.querySelector('.intro-meter').getAttribute('aria-valuenow')`),'100');
   const layout=await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),gsap:!!window.gsap,fonts:document.fonts.check('20px Arsenica')})`);
   assert(layout.scroll<=width+1,`${name}: overflow ${layout.scroll} > ${width}`);assert.equal(layout.broken.length,0,JSON.stringify(layout.broken));assert(layout.gsap&&layout.fonts);
   const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(path.join(out,name+'.png'),Buffer.from(shot.data,'base64'));
   if(name==='desktop'){
+   assert(await evaluate(`matchMedia('(hover:hover) and (pointer:fine)').matches`));
+   const art=await evaluate(`(()=>{const r=document.querySelector('.hero-art').getBoundingClientRect();return {x:r.x+r.width*.8,y:r.y+r.height*.3}})()`);
+   await send('Input.dispatchMouseEvent',{type:'mouseMoved',...art});await delay(500);
+   assert(await evaluate(`Math.abs(gsap.getProperty('.hero-art','rotationY'))>.2`),'A foto deve responder ao mouse');
+   await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:5,y:5});await delay(800);
+   assert(await evaluate(`Math.abs(gsap.getProperty('.hero-art','rotationY'))<.1`),'A foto deve retornar à posição inicial');
    await evaluate(`(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,130));}await new Promise(r=>setTimeout(r,800));window.scrollTo({top:0,behavior:'instant'});})()`);
    const full=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:1440,height:await evaluate('document.documentElement.scrollHeight'),scale:1}});await writeFile(path.join(out,'pagina-completa.png'),Buffer.from(full.data,'base64'));
    const missing=await evaluate(`[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)`);assert.equal(missing.length,0,JSON.stringify(missing));
@@ -54,10 +68,39 @@ try{
    assert.match(order.price,/25/);assert(decodeURIComponent(order.href).includes('material '+material));assert(!decodeURIComponent(order.href).includes('tamanho '+material));
   }
   await evaluate(`document.querySelector('dialog').close()`);
+  if(name==='desktop'){
+   await evaluate(`document.querySelector('[data-filter="charms"]').click();document.querySelector('.product-image').scrollIntoView({block:'center',behavior:'instant'});document.activeElement.blur()`);await delay(600);
+   const card=await evaluate(`(()=>{const r=document.querySelector('.product-image').getBoundingClientRect();return {x:r.x+r.width*.4,y:r.y+r.height*.4}})()`);
+   await send('Input.dispatchMouseEvent',{type:'mouseMoved',...card});await delay(500);
+   assert(await evaluate(`gsap.getProperty(document.querySelector('.product-image img'),'scaleX')>1.03`),'Hover deve funcionar após a troca de categoria');
+   await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:5,y:5});await delay(600);
+   assert(await evaluate(`Math.abs(gsap.getProperty(document.querySelector('.product-image img'),'scaleX')-1)<.001`),'Hover deve retornar à escala original');
+  }
   results.push({name,layout,categoryCounts,checkedProductLinks:26,necklaceMaterials:3,order:'Notebook e materiais codificados corretamente',escape:true});
  }
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(1200);
- const reduced=await evaluate(`({reduce:matchMedia('(prefers-reduced-motion:reduce)').matches,visible:[...document.querySelectorAll('.hero-line')].every(e=>getComputedStyle(e).opacity==='1')})`);assert(reduced.reduce&&reduced.visible);results.push({reduced});assert.equal(errors.length,0,errors.join('\n'));
+ const reduced=await evaluate(`({reduce:matchMedia('(prefers-reduced-motion:reduce)').matches,visible:[...document.querySelectorAll('.hero-line,.reveal')].every(e=>getComputedStyle(e).opacity==='1'),unlocked:!thizIntro.active&&!document.querySelector('main').inert})`);assert(reduced.reduce&&reduced.visible&&reduced.unlocked);results.push({reduced});
+ await send('Emulation.setEmulatedMedia',{features:[]});
+ await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(250);
+ assert(await evaluate(`thizIntro.active`));
+ await evaluate(`document.querySelector('.intro-skip').focus();document.querySelector('.intro-skip').click()`);
+ assert(await evaluate(`!thizIntro.active&&!document.querySelector('main').inert&&document.activeElement.id==='hero-title'`),'Pular deve liberar a página e mover o foco');
+ await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(250);
+ await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await delay(200);
+ assert(await evaluate(`!thizIntro.active&&!document.querySelector('main').inert`),'Alterar a preferência durante a abertura deve liberar o conteúdo');
+ await send('Emulation.setEmulatedMedia',{features:[]});
+ await send('Network.enable');await send('Network.setBlockedURLs',{urls:['*motion.js']});
+ await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(7000);
+ assert(await evaluate(`!thizIntro.active&&!document.querySelector('main').inert&&getComputedStyle(document.querySelector('.site-intro')).display==='none'`),'Falha no módulo de animação deve liberar o site pelo limite de espera');
+ await send('Network.setBlockedURLs',{urls:['*gsap.min.js','*ScrollTrigger.min.js']});
+ await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(800);
+ assert(await evaluate(`!thizIntro.active&&!document.querySelector('main').inert&&document.querySelectorAll('.product').length===4`),'Catálogo deve funcionar sem GSAP');
+ await send('Network.setBlockedURLs',{urls:[]});await send('Emulation.setScriptExecutionDisabled',{value:true});
+ await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(800);
+ assert(await evaluate(`getComputedStyle(document.querySelector('.site-intro')).display==='none'&&!document.querySelector('main').inert&&getComputedStyle(document.querySelector('.hero-line')).opacity==='1'`),'Conteúdo principal deve estar visível sem JavaScript');
+ await send('Emulation.setScriptExecutionDisabled',{value:false});
+ results.push({opening:{complete:true,skip:true,preferenceChange:true,timeoutFallback:true,withoutGSAP:true,withoutJavaScript:true},pointer:{tilt:true,reset:true,filteredCards:true}});
+ assert.equal(errors.length,0,errors.join('\n'));
  await writeFile(path.join(out,'resultado.json'),JSON.stringify({passed:true,results,errors},null,2));console.log(JSON.stringify({passed:true,viewports:4,reducedMotion:true,consoleErrors:errors.length}));
  await Promise.race([send('Browser.close').catch(()=>{}),delay(1000)]);
 }finally{socket?.close();browser.kill();web.close();}

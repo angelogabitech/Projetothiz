@@ -73,21 +73,3 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 document.querySelectorAll('[data-category]').forEach(a=>a.addEventListener('click',()=>render(a.dataset.category)));
 document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.mobile-menu').open=false));
 render();
-if(window.gsap&&window.ScrollTrigger){
- gsap.registerPlugin(ScrollTrigger);
- const mm=gsap.matchMedia();
- mm.add('(prefers-reduced-motion: no-preference)',()=>{
-  const intro=gsap.timeline({defaults:{ease:'power2.out',duration:.65}});
-  intro.from('.hero-line',{y:26,opacity:0,stagger:.12},0).from('.hero .intro',{y:14,opacity:0,stagger:.08},.15).from('.hero-photo',{y:24,opacity:0},.15).from('.seal',{scale:.85,opacity:0},.55);
-  document.querySelectorAll('.reveal').forEach(el=>gsap.from(el,{y:22,opacity:0,duration:.65,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',once:true},clearProps:'transform,opacity'}));
-  gsap.to('.hero-star',{rotation:32,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-  const hoverImages=document.querySelectorAll('.collection-image img,.product-image img');
-  const enter=e=>gsap.to(e.currentTarget,{scale:1.035,duration:.18,ease:'power2.out',overwrite:'auto'});
-  const leave=e=>gsap.to(e.currentTarget,{scale:1,duration:.18,ease:'power2.out',overwrite:'auto'});
-  if(matchMedia('(hover: hover)').matches)hoverImages.forEach(img=>{img.addEventListener('pointerenter',enter);img.addEventListener('pointerleave',leave);});
-  return()=>hoverImages.forEach(img=>{img.removeEventListener('pointerenter',enter);img.removeEventListener('pointerleave',leave);});
- });
- document.fonts.ready.then(()=>ScrollTrigger.refresh());
- window.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
- window.addEventListener('pagehide',()=>mm.revert(),{once:true});
-}

@@ -32,6 +32,12 @@ Também foram aplicados os princípios de Apple Design, Motion Design/Design DNA
 
 ## Verificação
 
+As animações usam GSAP Timeline, ScrollTrigger e quickTo, com as bibliotecas locais já existentes. A abertura desenha o contorno da marca na fonte Mistrully, preenche o lettering e exibe uma barra de preparação antes da entrada da página. Aguarda fontes e imagem principal, permite pular e libera o conteúdo em até 6,5 segundos se o módulo de animação falhar. Links diretos com âncora e preferência por movimento reduzido dispensam a abertura. A barra combina a sequência visual com a preparação desses recursos; não representa bytes de todas as imagens do catálogo.
+
+Scroll reveals em sequência, parallax discreto na fotografia da história, estrela acompanhando a rolagem e respostas dos cards ao hover complementam a entrada. A foto principal inclina e os botões principais acompanham sutilmente o mouse apenas em dispositivos com ponteiro preciso. Os cards mantêm o efeito após filtrar produtos. Não há rolagem controlada por script nem animações em loop.
+
+O QA também verifica conclusão e salto da abertura, foco após pular, mudança para movimento reduzido durante a abertura, recuperação por tempo limite, conteúdo sem JavaScript, catálogo sem GSAP e resposta/retorno do ponteiro na foto e em cards criados pelos filtros. Capturas da abertura ficam em `qa/abertura.png` e `qa/abertura-marca.png`.
+
 `npm run check` confere sintaxe. `npm run qa` usa o Edge local em segundo plano via CDP, servidor temporário e perfil isolado, sem dependências adicionais. Confere larguras 320/390/768/1440, ausência de overflow lateral, imagens, GSAP, fontes, filtro Work, tamanho Notebook, codificação da cor na mensagem, diálogo/Escape e reduced motion. Capturas e resultados ficam em `qa/`, ignorados pelo Git. Não dispara WhatsApp nem realiza pedidos.
 
 Domínio definitivo, valores atuais, direitos/licenças dos assets/fontes para lançamento comercial e regras de atendimento devem ser confirmados pela marca. Esta prévia preserva o acesso privado do Sites; nenhum conteúdo do site Canva foi alterado.
