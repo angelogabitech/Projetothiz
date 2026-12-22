@@ -23,8 +23,7 @@
     .to('.intro-outline',{opacity:0,duration:.35},1.5)
     .to('.intro-signature,.intro-message',{opacity:1,y:0,duration:.45,stagger:.1},1.2);
   }));
-  const hero=document.querySelector('.hero-photo>img');
-  const resources=Promise.allSettled([document.fonts.ready,hero?.decode()]);
+  const resources=Promise.allSettled([document.fonts.ready,window.sunthizReady]);
   Promise.all([lettering,resources]).then(()=>{
    if(!opening.active)return;
    pending.kill();
@@ -41,8 +40,8 @@
   ready.then(()=>{
    if(disposed)return;
    context.add(()=>{
-    gsap.timeline({defaults:{duration:.85,ease:'power3.out',clearProps:'transform,opacity'}})
-     .from('.header .brand,.desktop-nav,.header>.nav-cta,.mobile-menu',{y:-12,opacity:0,stagger:.07},0)
+    gsap.from('.header .brand,.desktop-nav,.header>.nav-cta,.mobile-menu',{y:-12,opacity:0,stagger:.07,duration:.85,ease:'power3.out',clearProps:'transform,opacity'});
+    gsap.timeline({defaults:{duration:.85,ease:'power3.out',clearProps:'transform,opacity'},scrollTrigger:{trigger:'.hero',start:'top 75%',once:true}})
      .from('.hero-line',{y:42,opacity:0,stagger:.14},.1)
      .from('.hero .intro',{y:18,opacity:0,stagger:.075},.25)
      .from('.hero-photo',{y:36,scale:.97,opacity:0,duration:1.1},.2)
@@ -94,7 +93,7 @@
    const reset=()=>{x(0);y(0);};on(button,'pointerleave',reset);on(button,'focus',reset);
   });
   // Delegation also covers products created after a category filter changes.
-  const targets='.collection,.product-image';
+  const targets='.collection,.product';
   const tweens=new Set();
   const animate=(target,vars)=>{
    let tween;
@@ -107,15 +106,13 @@
    const card=event.target.closest(targets);
    if(!card||card.contains(event.relatedTarget))return;
    const image=card.querySelector('.collection-image>img')||card.querySelector('img');
-   const arrow=card.querySelector('.collection-title>span,.product-plus');
    if(image)animate(image,{scale:enter?1.045:1});
-   if(arrow)animate(arrow,{rotation:enter?45:0});
   };
   on(document,'pointerover',hover(true));on(document,'pointerout',hover(false));
   on(document,'focusin',hover(true));on(document,'focusout',hover(false));
   return()=>{
    removers.forEach(remove=>remove());tweens.forEach(t=>t.kill());
-   gsap.set('.collection-image>img,.product-image img,.collection-title>span,.product-plus',{clearProps:'transform'});
+   gsap.set('.collection-image>img,.product-image img',{clearProps:'transform'});
   };
  });
  document.fonts.ready.then(()=>ScrollTrigger.refresh());

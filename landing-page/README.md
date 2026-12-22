@@ -8,9 +8,9 @@ Execute `npm start` nesta pasta e abra `http://127.0.0.1:4189`. Não há instala
 
 ## Experiência
 
-Página única com abertura editorial, quatro coleções, personalização, catálogo de 26 modelos/grupos, destaque Work, instruções de pedido, dúvidas e contato. Filtros exibem subconjuntos da seleção. O diálogo nativo permite escolher tamanho e informar uma cor preferida; o link de WhatsApp inclui a escolha, mas só envia mensagem após ação no próprio WhatsApp. Não há checkout ou confirmação fictícia de pedido.
+Página única com abertura editorial, hero SunThiz animado pela rolagem (`dist/sunthiz.js`, frames em `dist/assets/sunthiz/`), cinco coleções, personalização, catálogo de 32 modelos/grupos (seis da SunThiz), destaque Work, instruções de pedido, dúvidas e contato. Filtros exibem subconjuntos da seleção. O diálogo nativo permite escolher tamanho e informar uma cor preferida; o link de WhatsApp inclui a escolha, mas só envia mensagem após ação no próprio WhatsApp. Não há checkout ou confirmação fictícia de pedido.
 
-GSAP: timeline da abertura, revelações pontuais de seções, rotação curta da estrela ligada ao scroll e hover de imagens. Sem travar a rolagem. `prefers-reduced-motion` desativa movimento não essencial; o conteúdo continua visível se GSAP não carregar. Fonte Arsenica regular/itálico, marca Mistrully e texto de apoio Arimo, todas presentes na referência.
+GSAP: timeline da abertura, revelações pontuais de seções, rotação curta da estrela ligada ao scroll e hover de imagens. O hero fica preso na tela com `position: sticky`; a rolagem continua nativa. `prefers-reduced-motion` desativa movimento não essencial; o conteúdo continua visível se GSAP não carregar. Fonte Arsenica regular/itálico, marca Mistrully e texto de apoio Arimo, todas presentes na referência.
 
 ## Skills examinadas e aplicação
 
@@ -21,7 +21,7 @@ Todas as nove novas skills em `Design/ui-skills-main/skills` foram lidas. Elas t
 | baseline-ui | Hierarquia, espaçamento, foco, elementos nativos, estados e movimento restrito a transform/opacity. GSAP e os tokens da Thiz prevalecem sobre sugestões de stack/tema por pedido explícito do usuário. |
 | fixing-accessibility | Dialog nativo, foco inicial e restauração, Escape, labels, alt, menu e FAQ nativos, filtros com estado e movimento reduzido. Não é certificação WCAG. |
 | fixing-motion-performance | GSAP com transform/opacity, animações finitas, sem loops permanentes, sem layout/blur contínuos, limpeza por matchMedia. Sem benchmark de FPS em hardware fraco. |
-| fixing-metadata | Título, descrição, canonical, OG/Twitter, favicon e idioma; noindex enquanto a publicação é privada. Preview social externo não validado. |
+| fixing-metadata | Título, descrição, canonical, OG/Twitter, favicon e idioma; domínio www.thizstudio.com.br, liberado para buscadores. Preview social externo não validado. |
 | ui-skills-root | Catálogo local consultado para seleção. Nenhuma instalação da CLI necessária. |
 | improve-ui | Princípio de preservar identidade considerado; auditoria read-only não acionada porque esta tarefa autoriza implementação. |
 | create-design-md | Lida; fluxo de extração/lint/export de DESIGN.md não acionado. Os registros de identidade já estão na análise e o usuário pediu a página. |
