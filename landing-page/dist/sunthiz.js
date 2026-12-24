@@ -4,6 +4,7 @@
  const FRAMES=60,PATH='assets/sunthiz/';
  // Cada formato de tela tem frames próprios, para o nome nunca sair cortado.
  const wide=matchMedia('(min-aspect-ratio: 16/10)'),tall=matchMedia('(max-aspect-ratio: 1/1)'),still=matchMedia('(prefers-reduced-motion: reduce)');
+ const isStill=()=>still.matches||location.search==='?previa';
  const hero=document.querySelector('.sunthiz'),stage=hero.querySelector('.sunthiz-stage'),canvas=hero.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
  const sets={};
  let set,current=0,target=0,raf=0,last=0,resolveReady;
@@ -19,7 +20,7 @@
  }
  function preload(name){
   const s=sets[name]||={name,images:[],queue:loadOrder(),done:0,active:0};
-  const limit=still.matches?0:6;
+  const limit=isStill()?0:6;
   const start=i=>{
    const img=new Image();
    s.active++;
@@ -34,13 +35,13 @@
    img.src=`${PATH}${name}/${String(i+1).padStart(3,'0')}.webp`;
   };
   const next=()=>{while(s.active<limit&&s.queue.length)start(s.queue.shift());};
-  if(still.matches&&s.queue.includes(FRAMES-1)){s.queue.splice(s.queue.indexOf(FRAMES-1),1);start(FRAMES-1);}
+  if(isStill()&&s.queue.includes(FRAMES-1)){s.queue.splice(s.queue.indexOf(FRAMES-1),1);start(FRAMES-1);}
   next();
   return s;
  }
  function showLoading(){
   hero.style.setProperty('--loaded',set.done/FRAMES);
-  hero.classList.toggle('is-loaded',set.done>=FRAMES||still.matches);
+  hero.classList.toggle('is-loaded',set.done>=FRAMES||isStill());
  }
  // Frame carregado mais próximo do pedido.
  function nearest(i){
@@ -74,7 +75,7 @@
  function requestDraw(){if(raf)return;last=performance.now();raf=requestAnimationFrame(tick);}
  function onScroll(){
   const distance=hero.offsetHeight-stage.offsetHeight,top=parseFloat(getComputedStyle(stage).top)||0;
-  const p=still.matches||distance<=0?1:(top-hero.getBoundingClientRect().top)/distance;
+  const p=isStill()||distance<=0?1:(top-hero.getBoundingClientRect().top)/distance;
   // Alvo sempre inteiro: a mistura só aparece em movimento, nunca com a página parada.
   const t=Math.round(Math.min(1,Math.max(0,p))*(FRAMES-1));
   if(t===target)return;
@@ -86,7 +87,7 @@
   ctx.imageSmoothingQuality='high';
   set=preload(formatName());
   showLoading();onScroll();
-  if(still.matches)current=target;
+  if(isStill())current=target;
   draw();requestDraw(); // mudar o tamanho limpa o canvas
  }
  addEventListener('scroll',onScroll,{passive:true});

@@ -17,6 +17,8 @@ try{
  const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});socket.send(JSON.stringify({id:n,method,params}));});
  const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
  await send('Page.enable');await send('Runtime.enable');
+ // O teste usa sempre a cópia de conteudo.js, nunca o que estiver publicado no banco.
+ const block=(...urls)=>send('Network.setBlockedURLs',{urls:['*supabase.co*',...urls]});await send('Network.enable');await block();
  for(const [name,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true],['small',320,800,true],['tablet',768,1024,false]]){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await send('Page.navigate',{url:'http://127.0.0.1:4189/'});
   await delay(400);await evaluate(`(async()=>{for(let i=0;i<100;i++){if(document.readyState==='complete'&&document.getElementById('products')?.children.length&&window.ScrollTrigger){await document.fonts.ready;return true;}await new Promise(r=>setTimeout(r,100));}throw Error('Carregamento incompleto')})()`);
@@ -50,7 +52,7 @@ try{
   assert.match(order.price,/120/);assert.match(decodeURIComponent(order.href),/Notebook/);assert.match(decodeURIComponent(order.href),/vinho & cru/);assert.match(order.href,/wa\.me\/5581989292772/);
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});assert.equal(await evaluate(`document.querySelector('dialog').open`),false);
   const categoryCounts={};
-  for(const [category,count] of Object.entries({sunthiz:6,bolsas:7,acessorios:7,charms:5,work:7,todas:32})){
+  for(const [category,count] of Object.entries({sunthiz:6,bolsas:15,acessorios:12,charms:5,work:7,todas:32})){
    const current=await evaluate(`document.querySelector('[data-filter="${category}"]').click();document.querySelectorAll('#products .product').length`);
    assert.equal(current,count,category);categoryCounts[category]=current;
    const entries=await evaluate(`(async()=>{document.querySelectorAll('#products img').forEach(i=>i.loading='eager');await Promise.all([...document.querySelectorAll('#products img')].map(i=>i.decode()));return [...document.querySelectorAll('#products .product')].map(p=>({name:p.querySelector('h3').textContent,image:p.querySelector('img').naturalWidth}));})()`);
@@ -87,6 +89,18 @@ try{
  }
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(1200);
  const reduced=await evaluate(`({reduce:matchMedia('(prefers-reduced-motion:reduce)').matches,visible:[...document.querySelectorAll('.hero-line,.reveal')].every(e=>getComputedStyle(e).opacity==='1'),unlocked:!thizIntro.active&&!document.querySelector('main').inert})`);assert(reduced.reduce&&reduced.visible&&reduced.unlocked);results.push({reduced});
+ // O HTML de quem está sem JavaScript precisa dizer o mesmo que conteudo.js.
+ assert.deepEqual(await evaluate(`(async()=>{const raw=new DOMParser().parseFromString(await (await fetch('/')).text(),'text/html');const clean=n=>{n=n.cloneNode(true);n.querySelectorAll('br,.hero-line').forEach(b=>b.after(' '));return n.textContent.replace(/\\s+/g,' ').trim()};return [...document.querySelectorAll('[data-t],[data-novidade],.collection,.faqs details')].map((n,i)=>[clean(n),clean([...raw.querySelectorAll('[data-t],[data-novidade],.collection,.faqs details')][i])]).filter(([a,b])=>a!==b)})()`),[]);
+ // Conteúdo novo entra sem recarregar, e texto com código continua sendo só texto.
+ assert.deepEqual(await evaluate(`(()=>{const c=structuredClone(conteudoThiz);c.pecas[0].nome='<img src=x onerror=window.invadiu=1>';c.textos['inicio.titulo']='Um\\n*dois* <b>x</b>';c.colecoes[0].nome='Verão';c.contato.whatsapp='5511999999999';applyContent(c);return [document.querySelector('#sunthiz-products .product-open').textContent===c.pecas[0].nome,document.querySelectorAll('#hero-title .hero-line').length,document.querySelector('#hero-title em').textContent,!!document.querySelector('#hero-title b'),document.querySelector('[data-filter=sunthiz]').textContent,document.querySelector('#sunthiz-products .product-category').textContent,document.querySelector('.whatsapp').href.includes('5511999999999'),window.invadiu===undefined]})()`),[true,2,'dois',false,'Verão','Coleção Verão',true,true]);
+ // Promoção, situação, várias fotos, peça oculta e coleção agendada.
+ assert.deepEqual(await evaluate(`(()=>{const c=structuredClone(conteudoThiz),[a,b,d,e]=c.pecas;a.opcoes[0].promo=95;a.situacao='esgotada';a.fotos.push({foto:'assets/MAHLDg4_k0k.webp',posicao:'50% 20%'});b.situacao='oculta';delete d.opcoes[0].preco;
+  const future=new Date(Date.now()+864e5).toISOString();c.colecoes.push({id:'nova',nome:'Nova',destaque:true,lancamento:future,titulo:'Em breve'});c.pecas.push({...structuredClone(e),id:'surpresa',nome:'Surpresa',colecao:'nova'});
+  const t=s=>document.querySelector(s)?.textContent.replace(/\\s/g,' '),out=[];applyContent(c);render('todas');
+  out.push(t('#sunthiz-products .product-title p'),t('#sunthiz-products .product-status'),document.querySelectorAll('#sunthiz-products .product').length,document.querySelectorAll('#products .product').length,!!document.querySelector('[data-filter=nova]'),t('[data-peca=sun-ano-novo] .product-title p'));
+  document.querySelector('#sunthiz-products .product-open').click();document.querySelectorAll('.dialog-thumbs button')[1].click();
+  out.push(document.getElementById('dialog-image').getAttribute('src'),decodeURIComponent(document.getElementById('dialog-order').href).includes('esgotada'));document.querySelector('dialog').close();
+  applyContent(c,true);out.push(t('#sunthiz-pecas-title'),!!document.querySelector('[data-filter=nova]'));return out})()`),['Antes: R$ 110,00R$ 95,00','Esgotada',5,31,false,'','assets/MAHLDg4_k0k.webp',true,'Em breve',true]);
  await send('Emulation.setEmulatedMedia',{features:[]});
  await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(250);
  assert(await evaluate(`thizIntro.active`));
@@ -101,13 +115,13 @@ try{
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await delay(200);
  assert(await evaluate(`!thizIntro.active&&!document.querySelector('main').inert`),'Alterar a preferência durante a abertura deve liberar o conteúdo');
  await send('Emulation.setEmulatedMedia',{features:[]});
- await send('Network.enable');await send('Network.setBlockedURLs',{urls:['*motion.js']});
+ await block('*motion.js');
  await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(7000);
  assert(await evaluate(`!thizIntro.active&&!document.querySelector('main').inert&&getComputedStyle(document.querySelector('.site-intro')).display==='none'`),'Falha no módulo de animação deve liberar o site pelo limite de espera');
- await send('Network.setBlockedURLs',{urls:['*gsap.min.js','*ScrollTrigger.min.js']});
+ await block('*gsap.min.js','*ScrollTrigger.min.js');
  await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(800);
  assert(await evaluate(`!thizIntro.active&&!document.querySelector('main').inert&&document.querySelectorAll('#products .product').length===4&&document.querySelectorAll('#sunthiz-products .product').length===6`),'Catálogo deve funcionar sem GSAP');
- await send('Network.setBlockedURLs',{urls:[]});await send('Emulation.setScriptExecutionDisabled',{value:true});
+ await block();await send('Emulation.setScriptExecutionDisabled',{value:true});
  await send('Page.navigate',{url:'http://127.0.0.1:4189/'});await delay(800);
  assert(await evaluate(`getComputedStyle(document.querySelector('.site-intro')).display==='none'&&!document.querySelector('main').inert&&getComputedStyle(document.querySelector('.hero-line')).opacity==='1'`),'Conteúdo principal deve estar visível sem JavaScript');
  await send('Emulation.setScriptExecutionDisabled',{value:false});

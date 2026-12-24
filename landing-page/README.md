@@ -4,7 +4,7 @@ Landing page estática em português, com fotos e fontes da referência Thiz, GS
 
 ## Abrir localmente
 
-Execute `npm start` nesta pasta e abra `http://127.0.0.1:4189`. Não há instalação ou build. Os arquivos distribuídos ficam em `dist/`. A seleção de produtos e mensagens de WhatsApp estão em `dist/app.js`; cores e layout em `dist/style.css`.
+Execute `npm start` nesta pasta e abra `http://127.0.0.1:4189`. Não há instalação ou build. Os arquivos distribuídos ficam em `dist/`. Peças, coleções, categorias, textos, fotos das seções e contato ficam em `dist/conteudo.js`; `dist/app.js` só monta a página. O texto repetido em `index.html` serve para quem está sem JavaScript, e o QA confere se os dois são iguais. O site mostra o conteúdo publicado no banco e usa a cópia de `dist/conteudo.js` se o banco falhar. O painel fica em `/dashboard` (`dist/dashboard/`), com login por senha e autenticador no Supabase; o banco está em `banco/painel.sql` e `banco/painel-02-agendamento.sql`, nessa ordem; `banco/testar-permissoes.sql` confere as regras de acesso e `npm run qa:painel` testa o login e o editor com um Supabase simulado; cores e layout em `dist/style.css`.
 
 ## Experiência
 

@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  const opening=window.thizIntro;
- if(!window.gsap||!window.ScrollTrigger){opening?.finish();return;}
+ if(!window.gsap||!window.ScrollTrigger||location.search==='?previa'){opening?.finish();return;}
  gsap.registerPlugin(ScrollTrigger);
  const mm=gsap.matchMedia();
  const ready=opening?.ready||Promise.resolve();

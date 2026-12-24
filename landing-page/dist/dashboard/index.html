@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da Thiz</title>
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://lpzbysvuvbzpdxyqdazo.supabase.co; connect-src 'self' https://lpzbysvuvbzpdxyqdazo.supabase.co; frame-src 'self'; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/dashboard/painel.css">
+  <script defer src="/conteudo.js"></script><script type="module" src="/dashboard/painel.js"></script>
+</head>
+<body class="painel">
+<header class="painel-topo"><span class="wordmark" aria-hidden="true">Thiz</span><span class="brand-sub">Painel<br>do site</span></header>
+<main>
+<noscript><p>O painel precisa de JavaScript ligado no navegador.</p></noscript>
+<section class="cartao" id="entrar" data-tela hidden>
+ <h1 tabindex="-1">Entrar</h1>
+ <form id="form-entrar" method="post">
+  <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" required>
+  <label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="current-password" required>
+  <p class="aviso" role="alert"></p>
+  <button class="button">Continuar</button>
+ </form>
+</section>
+<section class="cartao" id="codigo" data-tela hidden>
+ <h1 tabindex="-1">Código de segurança</h1>
+ <p>Abra o aplicativo autenticador e digite o código de 6 números da Thiz.</p>
+ <form id="form-codigo" method="post">
+  <label for="codigo-entrar">Código</label><input class="codigo" id="codigo-entrar" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" title="6 números" required>
+  <p class="aviso" role="alert"></p>
+  <button class="button">Entrar</button>
+ </form>
+ <button class="discreto" type="button" data-sair>Usar outra conta</button>
+</section>
+<section class="cartao" id="configurar" data-tela hidden>
+ <h1 tabindex="-1">Cadastrar autenticador</h1>
+ <ol>
+  <li>Abra um aplicativo autenticador, como o Google Authenticator ou o Microsoft Authenticator.</li>
+  <li>Toque em adicionar conta e aponte a câmera para o código.</li>
+  <li>Digite os 6 números que aparecerem.</li>
+ </ol>
+ <img id="qr" alt="Código QR para o aplicativo autenticador" width="200" height="200">
+ <details><summary>Não consigo ler o código</summary><p>Digite esta chave no aplicativo:</p><code id="segredo"></code></details>
+ <form id="form-configurar" method="post">
+  <label for="codigo-configurar">Código do aplicativo</label><input class="codigo" id="codigo-configurar" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" title="6 números" required>
+  <p class="aviso" role="alert"></p>
+  <button class="button">Confirmar</button>
+ </form>
+ <button class="discreto" type="button" id="cancelar" hidden>Fazer depois</button>
+ <button class="discreto" type="button" data-sair>Sair</button>
+</section>
+<section class="cartao" id="conta" data-tela hidden>
+ <h1 tabindex="-1">Sua conta</h1>
+ <p id="total"></p>
+ <div class="reserva" id="reserva"><p><strong>Cadastre um segundo autenticador.</strong> Se você perder o celular, é com ele que vai conseguir entrar. Use outro aparelho, como o computador ou um tablet.</p><button class="button" type="button" id="segundo">Cadastrar o segundo</button></div>
+ <p class="aviso" role="alert"></p>
+ <a class="button" href="#pecas">Voltar ao painel</a>
+ <button class="discreto" type="button" data-sair>Sair</button>
+</section>
+<section class="editor" id="painel" data-tela hidden>
+ <nav class="abas" aria-label="Partes do site">
+  <a href="#pecas">Peças</a><a href="#colecoes">Coleções</a><a href="#categorias">Categorias</a><a href="#textos">Textos e fotos</a><a href="#contato">Contato</a><a href="#historico">Histórico</a><a href="#conta">Conta</a>
+ </nav>
+ <p class="aviso aviso-topo" role="alert"></p>
+ <div class="mesa">
+  <div id="edicao"></div>
+  <div class="previa-area" id="previa-area">
+   <div class="previa-topo"><strong>Como fica no site</strong><span class="escolha" role="group" aria-label="Tamanho da prévia"><button type="button" data-largura="390" aria-pressed="true">Celular</button><button type="button" data-largura="1280" aria-pressed="false">Computador</button></span><button type="button" class="fechar-previa" id="fechar-previa">Voltar a editar</button></div>
+   <div class="previa-moldura"><iframe id="previa" title="Prévia do site com as suas mudanças"></iframe></div>
+  </div>
+ </div>
+ <div class="rodape">
+  <p id="situacao" role="status"></p>
+  <button type="button" class="simples" id="tentar" hidden>Tentar de novo</button>
+  <button type="button" class="simples ver-previa" id="ver-previa">Ver como fica</button>
+  <button type="button" class="button" id="publicar">Publicar</button>
+ </div>
+</section>
+</main>
+<dialog id="janela" aria-labelledby="janela-titulo"></dialog>
+</body></html>

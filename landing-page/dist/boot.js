@@ -3,7 +3,9 @@
  'use strict';
  const root=document.documentElement;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let active=!reduced.matches&&!location.hash, resolveReady, timer;
+ // O painel abre o site em /?previa: sem abertura e sem animações.
+ const preview=location.search==='?previa';root.classList.toggle('previa',preview);
+ let active=!preview&&!reduced.matches&&!location.hash, resolveReady, timer;
  const ready=new Promise(resolve=>{resolveReady=resolve;});
  const locked=new Map();
  const progress=value=>{
