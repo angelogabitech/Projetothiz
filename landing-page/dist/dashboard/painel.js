@@ -75,4 +75,5 @@ addEventListener('sessao-encerrada',()=>leave(messages.sem_sessao));
 for(const type of ['pointerdown','keydown'])addEventListener(type,()=>{lastUse=Date.now();});
 setInterval(async()=>{if(hasSession()&&Date.now()-lastUse>IDLE){await flush();leave('Saímos por segurança depois de 30 minutos sem uso.');}},15000);
 
-advance().catch(error=>hasSession()?show('entrar',explain(error)):leave(messages.sem_sessao));
+// Dentro de outro site o painel não abre, para ninguém enganar o clique de quem está logado.
+if(top===self)advance().catch(error=>hasSession()?show('entrar',explain(error)):leave(messages.sem_sessao));

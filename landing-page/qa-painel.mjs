@@ -155,6 +155,8 @@ try{
  await expire();await open();await until('painel','sessão renovada');assert.equal(fake.refreshed,1,'renova uma vez só');
  fake.refreshOk=false;await expire();await open();await until('entrar','sessão vencida');await untilAlert('sessão terminou','aviso de sessão');
  fake.admin=false;await login();await until('codigo','conta sem acesso');await fill('form-codigo',{codigo:'123456'});await until('entrar','conta fora da lista');await untilAlert('não tem acesso','aviso de acesso');assert.equal(await evaluate('sessionStorage.length'),0);
+ await evaluate(`document.body.replaceChildren(Object.assign(document.createElement('iframe'),{src:'/dashboard',id:'fora'}))`);await delay(1000);
+ assert.equal(await evaluate(`document.getElementById('fora').contentDocument.querySelectorAll('[data-tela]:not([hidden])').length`),0,'painel não abre dentro de outra página');
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({passed:true,login:true,editor:true,erros:0}));
  await Promise.race([send('Browser.close').catch(()=>{}),delay(1000)]);
